@@ -33,9 +33,9 @@ const Navbar = () => {
             <div className="nav-user">
                 {user ? (
                     <>
-                        <div className="nav-avatar" title={user.username}>
+                        <Link to="/profile" className="nav-avatar" title="View Profile">
                             {user.username?.[0]?.toUpperCase()}
-                        </div>
+                        </Link>
                         <button onClick={handleLogout} title="Logout" style={{ color: 'var(--muted)', padding: '6px' }}>
                             <LogOut size={18} />
                         </button>
