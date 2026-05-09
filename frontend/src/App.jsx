@@ -20,9 +20,9 @@ function AppRoutes() {
             <Navbar />
             <Routes>
                 <Route path="/login" element={user ? <Navigate to="/" replace /> : <Login />} />
-                <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
-                <Route path="/movie/:id" element={<ProtectedRoute><MovieDetail /></ProtectedRoute>} />
-                <Route path="/browse" element={<ProtectedRoute><Browse /></ProtectedRoute>} />
+                <Route path="/" element={<Home />} />
+                <Route path="/movie/:id" element={<MovieDetail />} />
+                <Route path="/browse" element={<Browse />} />
                 <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

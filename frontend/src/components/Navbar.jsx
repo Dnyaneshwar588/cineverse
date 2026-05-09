@@ -19,16 +19,16 @@ const Navbar = () => {
                 CineVerse
             </Link>
 
-            {user && (
-                <div className="nav-links">
-                    <Link to="/" className={isActive('/')}>Home</Link>
-                    <Link to="/browse" className={isActive('/browse')}>Browse</Link>
+            <div className="nav-links">
+                <Link to="/" className={isActive('/')}>Home</Link>
+                <Link to="/browse" className={isActive('/browse')}>Browse</Link>
+                {user && (
                     <Link to="/wishlist" className={isActive('/wishlist')}>
-                        <Bookmark size={15} style={{display:'inline',verticalAlign:'middle',marginRight:4}}/>
+                        <Bookmark size={15} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 4 }} />
                         Wishlist
                     </Link>
-                </div>
-            )}
+                )}
+            </div>
 
             <div className="nav-user">
                 {user ? (
@@ -36,9 +36,8 @@ const Navbar = () => {
                         <div className="nav-avatar" title={user.username}>
                             {user.username?.[0]?.toUpperCase()}
                         </div>
-                        <span className="nav-username">{user.username}</span>
-                        <button onClick={handleLogout} title="Logout" style={{color:'var(--muted)',padding:'6px'}}>
-                            <LogOut size={18}/>
+                        <button onClick={handleLogout} title="Logout" style={{ color: 'var(--muted)', padding: '6px' }}>
+                            <LogOut size={18} />
                         </button>
                     </>
                 ) : (

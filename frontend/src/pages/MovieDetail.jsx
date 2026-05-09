@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import MovieCard from '../components/MovieCard';
@@ -97,6 +97,7 @@ const StarRating = ({ value, onChange, readonly = false }) => {
 
 const MovieDetail = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const { user } = useAuth();
     const [movie, setMovie] = useState(null);
     const [userRating, setUserRating] = useState(0);
@@ -141,7 +142,7 @@ const MovieDetail = () => {
     }, [id, user]);
 
     const handleRate = async (rating) => {
-        if (!user) return;
+        if (!user) return navigate('/login');
         setUserRating(rating);
         try {
             const { data } = await api.post(`/users/rating/${id}`, {
@@ -154,7 +155,7 @@ const MovieDetail = () => {
     };
 
     const handleWishlist = async () => {
-        if (!user) return;
+        if (!user) return navigate('/login');
         try {
             await api.post(`/users/wishlist/${id}`);
             setWishlisted(prev => !prev);
@@ -163,7 +164,8 @@ const MovieDetail = () => {
 
     const submitReview = async (e) => {
         e.preventDefault();
-        if (!newReview.trim() || !user) return;
+        if (!user) return navigate('/login');
+        if (!newReview.trim()) return;
         setSubmitting(true);
         try {
             const { data } = await api.post(`/users/review/${id}`, { content: newReview });
